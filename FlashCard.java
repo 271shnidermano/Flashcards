@@ -9,7 +9,7 @@ public class FlashCard
         HashMap<String, String> flashcards = new HashMap<>();
         
         // Set up file reading   
-        String fileName = "numbers.txt";
+        String fileName = "data/numbers.txt";
         FileReader fin = new FileReader(fileName);
         Scanner info = new Scanner(fin);
         // delimiters are # signs, line feeds,carriage returns
@@ -18,7 +18,7 @@ public class FlashCard
         
         // get information about the first key and value, 
         //which are the meanings of each <key, value> pair
-        String keyInfo = info;
+        String keyInfo = info.next();
         String valueInfo = info.next();
         info.nextLine();
 
@@ -30,17 +30,72 @@ public class FlashCard
         //replace false with the appropriate method call
         while (!done)   // Reads the key/value pairs from the file and puts them into the map   
         {
-            key = info;  
-            value = info.next();
-            info.nextLine();
-            
+            if(info.hasNext())
+            {
+                key = info.next();  
+                value = info.next();
+                info.nextLine();
+                flashcards.put(key,value);
+            }
+            else
+            {
+                done = true;
+            }
             //Add the <key, value> pair to the map
-            flashcards.put(key,value);
-            
+        
         }
 
         Scanner scan = new Scanner(System.in);
         // Interact with user, getting keys and displaying value
+        boolean go = true;
+        while(go)
+        {
+            System.out.println("Enter a key: ");
+            String requested = scan.next();
+             
+                try
+                {
+                    if (flashcards.containsKey(requested.trim()))
+                    {
+                        System.out.println(flashcards.get(requested.trim()));
+                    }
+                    else
+                    {
+                        System.out.println("No information available.");
+                        System.out.println("Add a new pair? (Y for Yes, N for No) ");
+                        String answer = scan.next().trim();
+                        while(!answer.toLowerCase().equals("n")&&!answer.toLowerCase().equals("y"))
+                        {
+                            System.out.println("Not a valid response, Y for Yes, N for No: ");
+                            answer = scan.next().trim();
+                        }
+                        if(answer.toLowerCase().equals("y"))
+                        {
+                            System.out.println("What is the pair for "+requested+"? ");
+                            String pair = scan.next().trim();
+                            flashcards.put(requested,pair);
+                            PrintWriter addBack = new PrintWriter(fileName);
+                            addBack.write(""+requested+"#"+pair);
+                        }
+                    }
+                }
+                catch (Exception e)
+                {
+                    System.out.println("Invalid input. ");
+                    continue;
+                }
+            System.out.println("Keep Reviewing? (Y for Yes, N for No) ");
+            String answer = scan.next().trim();
+            while(!answer.toLowerCase().equals("n")&&!answer.toLowerCase().equals("y"))
+            {
+                System.out.println("Not a valid response, Y for Yes, N for No: ");
+                answer = scan.next().trim();
+            }
+            if(answer.toLowerCase().equals("n"))
+            {
+                go = false;
+            }
+        }
         
     }
 } 
