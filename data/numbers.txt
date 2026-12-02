@@ -15,3 +15,5 @@ Number between 0 and 100#The Number is:
 13#Thirteen
 14#Fourteen
 16#Six-Teen
+00#double-zero
+l#lemon

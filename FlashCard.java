@@ -20,7 +20,6 @@ public class FlashCard
         //which are the meanings of each <key, value> pair
         String keyInfo = info.next();
         String valueInfo = info.next();
-        info.nextLine();
 
         
         String key;
@@ -34,7 +33,6 @@ public class FlashCard
             {
                 key = info.next();  
                 value = info.next();
-                info.nextLine();
                 flashcards.put(key,value);
             }
             else
@@ -44,9 +42,20 @@ public class FlashCard
             //Add the <key, value> pair to the map
         
         }
-
+        
         Scanner scan = new Scanner(System.in);
+        System.out.println("Welcome to your review center! Select an option from below");
+        boolean quit = false;
+        while(!quit)
+        {
+            quit = MainMenu(scan, flashcards);
+        }
         // Interact with user, getting keys and displaying value
+       
+        
+    }
+    public static void Option1(Scanner scan, HashMap flashcards)
+    {
         boolean go = true;
         while(go)
         {
@@ -74,6 +83,7 @@ public class FlashCard
                             System.out.println("What is the pair for "+requested+"? ");
                             String pair = scan.next().trim();
                             flashcards.put(requested,pair);
+                            //the following try catch block, about printing to a file was assisted by gemini
                             try (BufferedWriter writer = new BufferedWriter(new FileWriter("data/numbers.txt", true))) {
                                 writer.newLine();
                                 writer.write(""+requested+"#"+pair);
@@ -100,6 +110,94 @@ public class FlashCard
                 go = false;
             }
         }
+    }
+    public static void Option2(Scanner scan, HashMap flashcards)
+    {
+        boolean go = true;
+        int count = 1;
+        Set<String> set = flashcards.keySet();
+        String[] array = new String[set.size()];
+        array = set.toArray(array);
+        while(go&&count<=set.size())
+        {
+            System.out.println("Term "+count+" is: "+array[count-1]);
+            System.out.println("What is its pair? (Don't Forget Capitals!) ");
+            boolean correctGuess = false;
+            while(!correctGuess)
+            {
+                String answer = scan.next();
+                if(array[count-1].toLowerCase().equals(keyFromValue(flashcards,answer)))
+                {
+                    System.out.println("Correct!");
+                    correctGuess = true;
+                }
+                else
+                {
+                    System.out.println("Nope! What's your next guess? ");
+                }
+            }
+            System.out.println("Want to keep reviewing? (Y for Yes, N for No)" );
+            String ynanswer = scan.next();
+            while(!ynanswer.toLowerCase().equals("n")&&!ynanswer.toLowerCase().equals("y"))
+            {
+                System.out.println("Not a valid response, Y for Yes, N for No: ");
+                ynanswer = scan.next().trim();
+            }
+            if(ynanswer.toLowerCase().equals("n"))
+            {
+                go = false;
+            }
+            count++;
+        }
         
+    }
+    public static String keyFromValue(HashMap flashcards, String value)
+    {
+        Set<String> set = flashcards.keySet();
+        for( String s : set)
+        {
+            if(flashcards.get(s).equals(value))
+            {
+                return s;
+            }
+        }
+        return null;
+    }
+    public static boolean MainMenu(Scanner scan, HashMap flashcards)
+    {
+        System.out.println("1. Practice your terms \n2. Get quizzed on their terms \n3. Quit");
+        String selected = scan.next();
+        int choice = -1;
+        while(choice!=1&&choice!=2&&choice!=3)
+        {
+            try
+                {
+                    choice = Integer.parseInt(selected);
+                    if (choice == 1)
+                    {
+                        Option1(scan, flashcards);
+                    }
+                    else if(choice ==2)
+                    {
+                        Option2(scan, flashcards);
+                    }
+                    else if(choice ==3)
+                    {
+                        System.out.println("Bye!");
+                        return true;
+                    }
+                    else
+                    {
+                        System.out.println("Not a valid option.");
+                        selected = scan.next();
+                    }
+                }
+                catch (Exception e)
+                {
+                    System.out.println("Invalid input. ");
+                    continue;
+                }
+        }
+        return false;
     }
 } 
