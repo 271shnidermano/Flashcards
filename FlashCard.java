@@ -74,8 +74,12 @@ public class FlashCard
                             System.out.println("What is the pair for "+requested+"? ");
                             String pair = scan.next().trim();
                             flashcards.put(requested,pair);
-                            PrintWriter addBack = new PrintWriter(fileName);
-                            addBack.write(""+requested+"#"+pair);
+                            try (BufferedWriter writer = new BufferedWriter(new FileWriter("data/numbers.txt", true))) {
+                                writer.newLine();
+                                writer.write(""+requested+"#"+pair);
+                            } catch (IOException e) {
+                                e.printStackTrace();
+                            }
                         }
                     }
                 }
