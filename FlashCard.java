@@ -12,7 +12,7 @@ public class FlashCard
         System.out.println("Which flashcards set would like to review today? Input the name of the file: ");
         Scanner scan = new Scanner(System.in);
         String fileName = scan.next();
-        FileReader fin = new FileReader(fileName);
+        FileReader fin = new FileReader("data/"+fileName);
         Scanner info = new Scanner(fin);
         // delimiters are # signs, line feeds,carriage returns
         info.useDelimiter("[#\\n\\r]");  
