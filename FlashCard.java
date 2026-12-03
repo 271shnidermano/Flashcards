@@ -115,13 +115,16 @@ public class FlashCard
     }
     public static void Option2(Scanner scan, HashMap flashcards)
     {
+        int countOfQuestions = 0; 
         boolean go = true;
         int count = 1;
         Set<String> set = flashcards.keySet();
         String[] array = new String[set.size()];
         array = set.toArray(array);
+        
         while(go&&count<=set.size())
         {
+            countOfQuestions++;
             System.out.println("Term "+count+" is: "+array[count-1]);
             System.out.println("What is its pair? (Don't Forget Capitals!) ");
             boolean correctGuess = false;
@@ -138,7 +141,8 @@ public class FlashCard
                     System.out.println("Nope! What's your next guess? ");
                 }
             }
-            System.out.println("Want to keep reviewing? (Y for Yes, N for No)" );
+            if(countOfQuestions>5){
+                System.out.println("Want to keep reviewing? (Y for Yes, N for No)" );
             String ynanswer = scan.next();
             while(!ynanswer.toLowerCase().equals("n")&&!ynanswer.toLowerCase().equals("y"))
             {
@@ -148,6 +152,7 @@ public class FlashCard
             if(ynanswer.toLowerCase().equals("n"))
             {
                 go = false;
+            }
             }
             count++;
         }
