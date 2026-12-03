@@ -17,3 +17,4 @@ Number between 0 and 100#The Number is:
 16#Six-Teen
 00#double-zero
 l#lemon
+m#monkey

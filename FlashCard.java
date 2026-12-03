@@ -9,7 +9,9 @@ public class FlashCard
         HashMap<String, String> flashcards = new HashMap<>();
         
         // Set up file reading   
-        String fileName = "data/numbers.txt";
+        System.out.println("Which flashcards set would like to review today? Input the name of the file: ");
+        Scanner scan = new Scanner(System.in);
+        String fileName = scan.next();
         FileReader fin = new FileReader(fileName);
         Scanner info = new Scanner(fin);
         // delimiters are # signs, line feeds,carriage returns
@@ -43,18 +45,18 @@ public class FlashCard
         
         }
         
-        Scanner scan = new Scanner(System.in);
+       
         System.out.println("Welcome to your review center! Select an option from below");
         boolean quit = false;
         while(!quit)
         {
-            quit = MainMenu(scan, flashcards);
+            quit = MainMenu(scan, flashcards, fileName);
         }
         // Interact with user, getting keys and displaying value
        
         
     }
-    public static void Option1(Scanner scan, HashMap flashcards)
+    public static void Option1(Scanner scan, HashMap flashcards, String fileName)
     {
         boolean go = true;
         while(go)
@@ -84,7 +86,7 @@ public class FlashCard
                             String pair = scan.next().trim();
                             flashcards.put(requested,pair);
                             //the following try catch block, about printing to a file was assisted by gemini
-                            try (BufferedWriter writer = new BufferedWriter(new FileWriter("data/numbers.txt", true))) {
+                            try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName, true))) {
                                 writer.newLine();
                                 writer.write(""+requested+"#"+pair);
                             } catch (IOException e) {
@@ -163,9 +165,9 @@ public class FlashCard
         }
         return null;
     }
-    public static boolean MainMenu(Scanner scan, HashMap flashcards)
+    public static boolean MainMenu(Scanner scan, HashMap flashcards, String fileName)
     {
-        System.out.println("1. Practice your terms \n2. Get quizzed on their terms \n3. Quit");
+        System.out.println("1. Practice your terms \n2. Get quizzed current set terms \n3. Quit");
         String selected = scan.next();
         int choice = -1;
         while(choice!=1&&choice!=2&&choice!=3)
@@ -175,7 +177,7 @@ public class FlashCard
                     choice = Integer.parseInt(selected);
                     if (choice == 1)
                     {
-                        Option1(scan, flashcards);
+                        Option1(scan, flashcards, fileName);
                     }
                     else if(choice ==2)
                     {
