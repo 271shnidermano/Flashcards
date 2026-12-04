@@ -121,7 +121,7 @@ public class FlashCard
         Set<String> set = flashcards.keySet();
         String[] array = new String[set.size()];
         array = set.toArray(array);
-        Collections.shuffle(Arrays.asList(array));
+        Collections.shuffle(Arrays.asList(array)); //notation by gemini
         while(go&&count<=set.size())
         {
             countOfQuestions++;
@@ -131,7 +131,7 @@ public class FlashCard
             while(!correctGuess)
             {
                 String answer = scan.next();
-                if(array[count-1].toLowerCase().equals(keyFromValue(flashcards,answer)))
+                if(array[count-1].toLowerCase().trim().equals(keyFromValue(flashcards,answer)))
                 {
                     System.out.println("Correct!");
                     correctGuess = true;
