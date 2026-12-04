@@ -121,7 +121,7 @@ public class FlashCard
         Set<String> set = flashcards.keySet();
         String[] array = new String[set.size()];
         array = set.toArray(array);
-        
+        Collections.shuffle(Arrays.asList(array));
         while(go&&count<=set.size())
         {
             countOfQuestions++;
@@ -141,8 +141,9 @@ public class FlashCard
                     System.out.println("Nope! What's your next guess? ");
                 }
             }
-            if(countOfQuestions>5){
-                System.out.println("Want to keep reviewing? (Y for Yes, N for No)" );
+            if(countOfQuestions>4){
+            System.out.println("Want to keep reviewing? (Y for Yes, N for No)" );
+            countOfQuestions = 0;
             String ynanswer = scan.next();
             while(!ynanswer.toLowerCase().equals("n")&&!ynanswer.toLowerCase().equals("y"))
             {
